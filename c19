@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100];
+    int manualLen = 0;
+
+    printf("Enter string: ");
+    scanf("%s", str);
+
+    // Way 1: Using strlen()
+    printf("String length (using strlen) = %lu\n", strlen(str));
+
+    // Way 2: Without using strlen()
+    while (str[manualLen] != '\0') {
+        manualLen++;
+    }
+    printf("String length (without strlen) = %d\n", manualLen);
+
+    return 0;
+}
