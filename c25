@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[250];
+    int chars = 0, words = 0, spaces = 0;
+
+    printf("Enter sentence: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Strip trailing newline added by fgets
+    size_t len = strlen(str);
+    if (len > 0 && str[len - 1] == '\n') {
+        str[len - 1] = '\0';
+        len--;
+    }
+
+    for (int i = 0; i < len; i++) {
+        chars++;
+        if (str[i] == ' ') {
+            spaces++;
+        } else if (i == 0 || str[i - 1] == ' ') {
+            words++;
+        }
+    }
+
+    printf("Characters = %d\n", chars);
+    printf("Words = %d\n", words);
+    printf("Spaces = %d\n", spaces);
+    printf("Characters without spaces = %d\n", chars - spaces);
+
+    return 0;
+}
