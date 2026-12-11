@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int main() {
+    int m, n, mat[50][50], maxSum = -2147483648, maxRow = 0;
+    printf("Enter rows (M) and columns (N): ");
+    scanf("%d %d", &m, &n);
+
+    printf("Enter matrix elements:\n");
+    for (int i = 0; i < m; i++) {
+        int rowSum = 0;
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &mat[i][j]);
+            rowSum += mat[i][j];
+        }
+        printf("Row %d Sum = %d\n", i + 1, rowSum);
+        if (rowSum > maxSum) {
+            maxSum = rowSum;
+            maxRow = i + 1;
+        }
+    }
+
+    printf("Highest Sum = %d\nHighest Sum Row = %d\n", maxSum, maxRow);
+    return 0;
+}
